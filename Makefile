@@ -1,5 +1,12 @@
-run: paint
-	./paint
+CXXFLAGS += -Wall -Wextra -std=c++14
 
-paint: main.cpp
-	g++ main.cpp -o paint
+run: paint
+	@./paint
+
+OBJS := main.o
+
+clean:
+	@$(RM) -rf paint $(OBJS)
+
+paint: $(OBJS)
+	$(CXX) $^ -o $@
