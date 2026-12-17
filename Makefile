@@ -1,6 +1,9 @@
 CXXFLAGS = -std=c++14 -Wall -Wextra -Werror
 OBJ = main.o pod_point.o idraw.o idraw_pt.o idraw_rect.o
 
+run: paint
+	@./paint
+
 paint: $(OBJ)
 	$(CXX) $(OBJ) -o $@
 
